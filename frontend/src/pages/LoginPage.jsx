@@ -17,7 +17,6 @@ export default function LoginPage() {
     setBusy(true);
     try {
       const user = await login(email, password);
-      // Doctors land on their panel, patients on their bookings.
       navigate(user.role === 'doctor' ? '/doctor' : '/my-appointments');
     } catch (err) {
       setError(err.message);
@@ -27,44 +26,48 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="page login-page">
-      <h1>MediSlot</h1>
-      <p className="subtitle">Clinic Appointment Booking</p>
+    <div className="login-page">
+      <div className="login-wrap">
+        <div className="login-logo">
+          <h1>🩺 MediSlot</h1>
+          <p>Clinic Appointment Booking</p>
+        </div>
 
-      <form className="card" onSubmit={handleSubmit}>
-        <h2>Sign in</h2>
-        {error && <div className="alert alert-error">{error}</div>}
+        <form className="card" onSubmit={handleSubmit}>
+          <h2>Sign in</h2>
+          {error && <div className="alert alert-error">⚠️ {error}</div>}
 
-        <label>
-          Email
-          <input
-            type="email"
-            value={email}
-            onChange={(e) => setEmail(e.target.value)}
-            placeholder="you@example.com"
-            required
-          />
-        </label>
+          <label>
+            Email
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@example.com"
+              required
+            />
+          </label>
 
-        <label>
-          Password
-          <input
-            type="password"
-            value={password}
-            onChange={(e) => setPassword(e.target.value)}
-            placeholder="••••••••"
-            required
-          />
-        </label>
+          <label>
+            Password
+            <input
+              type="password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="••••••••"
+              required
+            />
+          </label>
 
-        <button className="btn btn-primary" type="submit" disabled={busy}>
-          {busy ? 'Signing in…' : 'Login'}
-        </button>
-      </form>
+          <button className="btn btn-primary" type="submit" disabled={busy}>
+            {busy ? 'Signing in…' : 'Login'}
+          </button>
+        </form>
 
-      <p className="hint">
-        New patient? Register via the API: <code>POST /api/v1/auth/register</code>
-      </p>
+        <p className="hint">
+          New patient? Register via <code>POST /api/v1/auth/register</code>
+        </p>
+      </div>
     </div>
   );
 }

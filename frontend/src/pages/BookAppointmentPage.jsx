@@ -126,9 +126,10 @@ export default function BookAppointmentPage() {
           </label>
 
           {/* Live fee, derived from selected doctor + visit type */}
-          <p className="fee-line">
-            Payable fee: <strong>₹{payableFee}</strong>
-          </p>
+          <div className="fee-banner">
+            <span>Payable fee</span>
+            <strong>₹{payableFee}</strong>
+          </div>
 
           <button className="btn btn-primary" type="submit" disabled={busy || !doctorId || !date}>
             {busy ? 'Booking…' : 'Book Appointment'}
@@ -141,15 +142,17 @@ export default function BookAppointmentPage() {
       )}
 
       {result && (
-        <div className="alert alert-success">
-          <p>✅ Booked! Your appointment number is</p>
+        <div className="book-success">
+          <h3>✅ Appointment booked</h3>
           <p className="appt-no-big">{result.appointmentNo}</p>
           <p>
             Dr. {result.doctorName} — {result.timeSlot} on {result.date} ({result.visitType}) — Fee ₹{result.fee}
           </p>
-          <button className="btn btn-ghost" onClick={() => navigate('/my-appointments')}>
-            View My Appointments →
-          </button>
+          <div>
+            <button className="btn btn-primary" onClick={() => navigate('/my-appointments')}>
+              View My Appointments →
+            </button>
+          </div>
         </div>
       )}
     </div>
