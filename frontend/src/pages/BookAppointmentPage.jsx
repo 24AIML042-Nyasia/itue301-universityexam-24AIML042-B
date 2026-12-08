@@ -16,7 +16,7 @@ function computePayableFee(doctor, visitType) {
 }
 
 export default function BookAppointmentPage() {
-  const { token, role } = useAuth();
+  const { token } = useAuth();
   const navigate = useNavigate();
 
   const [doctors, setDoctors] = useState([]);
@@ -77,9 +77,14 @@ export default function BookAppointmentPage() {
 
   return (
     <div className="page">
-      <h1>Book an Appointment</h1>
+      <div className="page-header">
+        <div>
+          <h1>Book an Appointment</h1>
+          <p className="subtitle">Pick a doctor, date and slot — video visits are 20% off</p>
+        </div>
+      </div>
 
-      {loading && <p className="loading">Loading doctors…</p>}
+      {loading && <div className="loading">Loading doctors…</div>}
       {error && <div className="alert alert-error">{error}</div>}
 
       {!loading && (

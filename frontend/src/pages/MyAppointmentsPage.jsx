@@ -79,7 +79,22 @@ export default function MyAppointmentsPage() {
 
   return (
     <div className="page">
-      <h1>My Appointments</h1>
+      <div className="page-header">
+        <div>
+          <h1>My Appointments</h1>
+          <p className="subtitle">Track and manage your clinic visits</p>
+        </div>
+      </div>
+
+      {/* Quick summary chips */}
+      {!loading && !error && appointments.length > 0 && (
+        <div className="stats-bar">
+          <div className="stat-chip"><strong>{appointments.length}</strong>Total</div>
+          <div className="stat-chip"><strong>{appointments.filter(a => a.status === 'booked').length}</strong>Booked</div>
+          <div className="stat-chip"><strong>{appointments.filter(a => a.status === 'completed').length}</strong>Completed</div>
+          <div className="stat-chip"><strong>{appointments.filter(a => a.status === 'cancelled').length}</strong>Cancelled</div>
+        </div>
+      )}
 
       {/* Two filters */}
       <div className="filters">
@@ -103,7 +118,7 @@ export default function MyAppointmentsPage() {
         </label>
       </div>
 
-      {loading && <p className="loading">Loading your appointments…</p>}
+      {loading && <div className="loading">Loading your appointments…</div>}
 
       {error && (
         <div className="alert alert-error">
