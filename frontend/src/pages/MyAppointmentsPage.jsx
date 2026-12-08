@@ -13,7 +13,7 @@ export default function MyAppointmentsPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
-  // Client-side filters — combined on the already-fetched array.
+  // Client-side filters - combined on the already-fetched array.
   const [statusFilter, setStatusFilter] = useState('All');
   const [typeFilter, setTypeFilter] = useState('All');
 
@@ -61,9 +61,13 @@ export default function MyAppointmentsPage() {
       const json = await res.json();
       if (!res.ok) throw new Error(json.message || 'Cancel failed');
 
-      // Update only the affected card from the server response.
+      // Merge only the status from the server response.
+      // Keep the existing populated doctorId so the card still shows
+      // the doctor name - the cancel endpoint returns an unpopulated doc.
       setAppointments((prev) =>
-        prev.map((a) => (a._id === json.data._id ? json.data : a))
+        prev.map((a) =>
+          a._id === json.data._id ? { ...a, status: json.data.status } : a
+        )
       );
     } catch (err) {
       setError(err.message);

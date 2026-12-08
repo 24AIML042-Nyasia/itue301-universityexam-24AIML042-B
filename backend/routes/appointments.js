@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 
 const Appointment = require('../models/Appointment');
 const Doctor = require('../models/Doctor');
@@ -22,7 +22,7 @@ function generateAppointmentNo() {
   return `MS${Date.now()}-${Math.floor(100 + Math.random() * 900)}`;
 }
 
-// POST /api/v1/appointments — patient books an appointment.
+// POST /api/v1/appointments - patient books an appointment.
 router.post(
   '/',
   authGuard,
@@ -74,7 +74,7 @@ router.post(
 
       const patient = await User.findById(req.user.id).select('name');
 
-      // (e) saved — 201 goes out WITHOUT waiting for the reminder.
+      // (e) saved - 201 goes out WITHOUT waiting for the reminder.
       // Background work is emitted to the event system (Task 5c).
       appointmentEvents.emit('appointment-booked', {
         appointmentNo: appointment.appointmentNo,
@@ -104,7 +104,7 @@ router.post(
   }
 );
 
-// GET /api/v1/appointments/my — the logged-in patient's appointments,
+// GET /api/v1/appointments/my - the logged-in patient's appointments,
 // newest first, with doctor name + specialization populated.
 router.get('/my', authGuard, authorize('patient'), async (req, res, next) => {
   try {
@@ -118,7 +118,7 @@ router.get('/my', authGuard, authorize('patient'), async (req, res, next) => {
   }
 });
 
-// PATCH /api/v1/appointments/:id/cancel — owner only (403 otherwise),
+// PATCH /api/v1/appointments/:id/cancel - owner only (403 otherwise),
 // only while status is 'booked'.
 router.patch('/:id/cancel', authGuard, async (req, res, next) => {
   try {
@@ -143,8 +143,8 @@ router.patch('/:id/cancel', authGuard, async (req, res, next) => {
     appointment.status = 'cancelled';
     await appointment.save();
 
-    // A cancelled slot can be booked again by another patient (clash
-    // check excludes 'cancelled'), so no other cleanup is needed.
+    // Populate doctorId so the response matches GET /appointments/my shape.
+    await appointment.populate('doctorId', 'name specialization');
 
     res.json({ success: true, message: 'Appointment cancelled', data: appointment });
   } catch (err) {
@@ -152,7 +152,7 @@ router.patch('/:id/cancel', authGuard, async (req, res, next) => {
   }
 });
 
-// PATCH /api/v1/appointments/:id/status — doctor moves the visit
+// PATCH /api/v1/appointments/:id/status - doctor moves the visit
 // forward one step: booked -> checked-in -> in-consultation -> completed.
 // Backward or skipped moves are rejected with 400.
 router.patch('/:id/status', authGuard, authorize('doctor'), async (req, res, next) => {
