@@ -103,6 +103,16 @@ body {
   margin-left: 6px;
 }
 
+/* Logout button sits on the dark navbar — override ghost to white */
+.navbar .btn-ghost {
+  color: #ffffff;
+  border-color: rgba(255,255,255,0.7);
+}
+.navbar .btn-ghost:hover {
+  background: rgba(255,255,255,0.12);
+  border-color: #ffffff;
+}
+
 /* ══════════════════════════════════════════════════
    PAGE WRAPPER
 ══════════════════════════════════════════════════ */
